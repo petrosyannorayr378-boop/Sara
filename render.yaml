@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: armenia-dating-bot
+    env: node
+    plan: free
+    buildCommand: pnpm install
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fastmine
+          property: connectionString
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
+      - key: ADMIN_TELEGRAM_ID
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+
+databases:
+  - name: fastmine
+    plan: free
